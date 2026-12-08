@@ -2,512 +2,1214 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Personalized Wish Creator ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory & Poll Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary-gradient: radial-gradient(circle at top left, #ffd6e7 0%, #ffeef4 45%, #f8bbd0 100%);
-      --card-bg: rgba(255, 255, 255, 0.90);
-      --text-dark: #2d1624;
-      --accent-pink: #e11d48;
-      --border-pink: #f9c8d9;
+      --bg-grad: radial-gradient(circle at top left, #ffe4e6 0%, #fdf2f8 40%, #ede9fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(236, 72, 153, 0.18);
+      --primary: #e11d48;
+      --primary-grad: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
+      --secondary: #7c3aed;
+      --text-main: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --input-bg: #ffffff;
+      --input-border: #e5e7eb;
+      --shadow-card: 0 18px 40px -12px rgba(139, 92, 246, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: var(--primary-gradient);
-      color: var(--text-dark);
-      padding: 24px 16px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .bg-hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .bg-heart {
-      position: absolute;
-      bottom: -45px;
-      opacity: 0;
-      animation: floatDrift linear infinite;
-    }
-
-    @keyframes floatDrift {
-      0% { transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.34; }
-      50% { transform: translate3d(var(--sway, 18px), -55vh, 0) rotate(8deg) scale(1); }
-      85% { opacity: 0.3; }
-      100% { transform: translate3d(calc(var(--sway, 18px) * -0.8), -112vh, 0) rotate(18deg) scale(1.1); opacity: 0; }
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 24px 16px 72px;
     }
 
     .container {
-      width: 100%;
-      max-width: 600px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Navigation Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
       background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 32px;
-      padding: 36px 28px;
-      box-shadow: 0 25px 60px rgba(180, 35, 95, 0.18), 0 4px 20px rgba(255, 255, 255, 0.8) inset;
-      position: relative;
-      z-index: 1;
+      backdrop-filter: blur(16px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.06);
     }
 
-    .creator-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .creator-badge {
-      display: inline-block;
-      background: #ffe4ec;
-      color: #be123c;
-      font-size: 0.85rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 700;
+      font-size: 1.08rem;
+      background: var(--primary-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .pill-btn.active {
+      background: var(--primary-grad);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+    }
+
+    .pill-btn:hover:not(.active) {
+      background: rgba(244, 63, 94, 0.08);
+      color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      animation: slideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244, 63, 94, 0.1);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 6px 16px;
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-main);
+    }
+
     h1 {
-      font-family: "Playfair Display", Georgia, serif;
-      color: #881337;
-      font-size: 1.9rem;
+      font-size: 2.1rem;
+      line-height: 1.24;
       margin-bottom: 8px;
     }
 
-    .form-group {
+    h2 {
+      font-size: 1.48rem;
+      margin-bottom: 6px;
+    }
+
+    .subtext {
+      color: var(--text-muted);
+      font-size: 0.94rem;
       margin-bottom: 22px;
-      text-align: left;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      color: #4a2338;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      color: #374151;
     }
 
-    input[type="text"], textarea {
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
       width: 100%;
-      padding: 14px 18px;
-      border: 1.5px solid var(--border-pink);
-      border-radius: 20px;
+      padding: 12px 15px;
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 1rem;
-      background: rgba(255, 255, 255, 0.95);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent-pink);
-      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.15);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 110px;
-    }
-
-    .memories-creator-section {
-      border-top: 2px dashed var(--border-pink);
-      padding-top: 24px;
-      margin-top: 24px;
-    }
-
-    .memory-card-editor {
-      background: #fff5f7;
-      border: 1px solid var(--border-pink);
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 20px;
-      position: relative;
-    }
-
-    .remove-card-btn {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: #fecdd3;
-      color: #9f1239;
-      border: none;
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease;
-    }
-
-    .remove-card-btn:hover { background: #fda4af; }
-
-    .btn-secondary {
-      background: #fff0f5;
-      color: #881337;
-      border: 1.5px solid var(--border-pink);
-      padding: 14px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 999px;
-      cursor: pointer;
-      width: 100%;
-      margin-bottom: 24px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--input-bg);
       transition: all 0.2s ease;
     }
 
-    .btn-secondary:hover { background: #ffe4ec; transform: translateY(-1px); }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.12);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    /* Creator Sub-Boxes */
+    .item-box {
+      background: #ffffff;
+      border: 1px solid #f3e8ff;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--secondary);
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .remove-btn:hover {
+      background: #fecaca;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 1.72rem;
+      }
+      .top-bar {
+        border-radius: 20px;
+        justify-content: center;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f43f5e, #be123c);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 18px 32px;
-      font-size: 1.1rem;
-      font-weight: 700;
+      background: var(--primary-grad);
+      color: #fff;
       width: 100%;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px -6px rgba(244, 63, 94, 0.4);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(225, 29, 72, 0.5);
+      box-shadow: 0 14px 28px -6px rgba(244, 63, 94, 0.5);
     }
 
-    #receiverView {
-      display: none;
-      text-align: center;
-    }
-
-    .envelope-icon {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff4d79, #e11d48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.35);
-      animation: heartbeat 1.7s infinite ease-in-out;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.09); }
-      45% { transform: scale(0.98); }
-      65% { transform: scale(1.06); }
-    }
-
-    .receiver-heading {
-      font-family: "Playfair Display", Georgia, serif;
-      color: #881337;
-      font-size: 2rem;
-      margin-bottom: 16px;
-      line-height: 1.4;
-    }
-
-    .receiver-context {
-      background: linear-gradient(180deg, #fff8fb 0%, #fff0f5 100%);
-      border: 1px solid var(--border-pink);
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 28px;
-      font-size: 1.1rem;
-      line-height: 1.75;
-      color: #3a1d2d;
-      text-align: left;
-    }
-
-    .transition-banner {
-      background: #ffe4ec;
-      color: #9f1239;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      padding: 16px;
-      border-radius: 20px;
-      margin: 32px 0;
-      border: 1.5px dashed var(--accent-pink);
-    }
-
-    .folder-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      text-align: left;
-    }
-
-    .memory-box {
-      background: white;
-      border: 1.5px solid var(--border-pink);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.1);
-    }
-
-    .memory-media-container {
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px dashed #f43f5e;
+      color: var(--primary);
       width: 100%;
-      background: #fdf2f5;
+    }
+
+    .btn-outline:hover {
+      background: #fff1f2;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* Share Link Box */
+    .share-box {
+      margin-top: 22px;
+      padding: 20px;
+      background: linear-gradient(135deg, #fff1f2 0%, #f5f3ff 100%);
+      border: 1.5px solid #fecdd3;
+      border-radius: var(--radius-md);
+      display: none;
+    }
+
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .share-row input {
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    /* Viewer Mode Styling */
+    .story-paragraph {
+      font-size: 1.06rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+
+    .story-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .memory-card {
+      background: #fff;
+      border-radius: var(--radius-md);
       overflow: hidden;
+      border: 1px solid #fce7f3;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      transition: transform 0.25s ease;
     }
 
-    .memory-img {
+    .memory-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .memory-media img,
+    .memory-media video {
       width: 100%;
-      height: 260px;
+      max-height: 300px;
       object-fit: cover;
       display: block;
-    }
-
-    .memory-video {
-      width: 100%;
-      max-height: 320px;
-      background: #1a0b12;
-      display: block;
-    }
-
-    .memory-content {
-      padding: 24px;
+      background: #f9fafb;
     }
 
     .memory-caption {
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: #3a1d2d;
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      color: var(--text-body);
+      white-space: pre-wrap;
+      line-height: 1.55;
     }
 
-    .cute-signoff {
-      margin-top: 40px;
-      padding: 24px;
-      background: linear-gradient(135deg, #ffe4ee 0%, #ffd2e2 100%);
-      border: 1.5px solid #f7a8c4;
-      border-radius: 24px;
-      text-align: right;
+    /* Quiz / Questions in Viewer */
+    .quiz-card {
+      background: #ffffff;
+      border: 1px solid #f3e8ff;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
-    .cute-signoff-text {
-      font-family: "Dancing Script", cursive;
-      font-size: 2rem;
+    .quiz-q {
       font-weight: 700;
-      color: #9f1239;
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
     }
 
-    .hidden { display: none !important; }
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: var(--radius-sm);
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-weight: 500;
+    }
+
+    .mcq-option:last-child {
+      margin-bottom: 0;
+    }
+
+    .mcq-option:hover {
+      border-color: var(--primary);
+      background: #fff1f2;
+    }
+
+    .mcq-option input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* Creator Responses Dashboard */
+    .response-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .resp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .resp-user {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .resp-time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .resp-qa {
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      background: #f9fafb;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .resp-qa:last-child {
+      margin-bottom: 0;
+    }
+
+    .resp-qa strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #111827;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
-  <div class="bg-hearts" id="bgHearts"></div>
+  <div class="container">
+    <!-- Top Mode Navigation -->
+    <div class="top-bar">
+      <div class="brand">✨ Memory & Poll Studio</div>
+      <div class="mode-pills">
+        <button id="tab-creator" class="pill-btn active" onclick="switchView('creator')">Creator Mode</button>
+        <button id="tab-viewer" class="pill-btn" onclick="switchView('viewer')">Viewer Preview</button>
+        <button id="tab-responses" class="pill-btn" onclick="switchView('responses')">Responses (<span id="resp-count">0</span>)</button>
+      </div>
+    </div>
 
-  <main class="container">
-    <section id="creatorView">
-      <div class="creator-header">
-        <span class="creator-badge">Creator Studio</span>
-        <h1>Make Your Custom Wish</h1>
-        <p style="color: #6d435a;">Fill in the details below to generate your shareable link.</p>
+    <!-- ==================== CREATOR MODE ==================== -->
+    <div id="view-creator">
+      <!-- Step 1: Heading & Paragraphs -->
+      <div class="card">
+        <span class="section-badge">Step 1 • Story & Message</span>
+        <h1>Create Your Custom Page</h1>
+        <p class="subtext">Write your heading and paragraphs below. Any slot you leave blank will automatically disappear in Viewer Mode—no extra blank spaces.</p>
+
+        <div class="field-group">
+          <label for="c-heading">Page Heading (Optional)</label>
+          <input type="text" id="c-heading" />
+        </div>
+
+        <label>Message Paragraphs</label>
+        <div id="paragraphs-container"></div>
+        <button type="button" class="btn btn-outline" onclick="addParagraphSlot()">+ Add Another Paragraph</button>
       </div>
 
-      <div class="form-group">
-        <label for="inputHeading">Hero Heading</label>
-        <input type="text" id="inputHeading" placeholder="e.g., Happy Birthday to my favorite person! 🎉">
+      <!-- Step 2: Memories -->
+      <div class="card">
+        <span class="section-badge">Step 2 • Photo & Video Memories</span>
+        <h2>Memories & Context</h2>
+        <p class="subtext">Add direct photo URLs (.jpg, .png) or video URLs (.mp4) with context below each one. Empty cards stay completely hidden.</p>
+
+        <div id="memories-container"></div>
+        <button type="button" class="btn btn-outline" onclick="addMemorySlot()">+ Add Another Memory Card</button>
       </div>
 
-      <div class="form-group">
-        <label for="inputContext">Main Message</label>
-        <textarea id="inputContext" placeholder="Write your heartfelt message here..."></textarea>
+      <!-- Step 3: Interactive Questions -->
+      <div class="card">
+        <span class="section-badge">Step 3 • Interactive Questions</span>
+        <h2>Questions for Viewer</h2>
+        <p class="subtext">Choose whether each question should be Multiple Choice (MCQ) or Manual Text Input. Viewers can submit their answers back to you.</p>
+
+        <div id="questions-container"></div>
+        <button type="button" class="btn btn-outline" onclick="addQuestionSlot()">+ Add Another Question</button>
       </div>
 
-      <div class="memories-creator-section">
-        <h3>Memory Folders</h3>
-        <p style="font-size: 0.85rem; color: #6d435a; margin-bottom: 14px;">Add photos, short videos, or notes. Empty fields will automatically disappear.</p>
-        <div id="memoryCardsContainer"></div>
-        <button type="button" class="btn-secondary" onclick="addMemoryCard()">+ Add Another Memory</button>
-      </div>
+      <!-- Generate Shareable Link -->
+      <div class="card">
+        <button type="button" class="btn btn-primary" onclick="generateShareLink()">🔗 Generate Shareable Viewer Link</button>
 
-      <div class="form-group">
-        <label for="inputSignoff">Sign-Off</label>
-        <input type="text" id="inputSignoff" placeholder="e.g., Forever Yours ❤️">
-      </div>
-
-      <button type="button" class="btn-primary" onclick="generateWishLink()">Generate Special Link 🚀</button>
-    </section>
-
-    <section id="receiverView">
-      <div class="envelope-icon">💌</div>
-      <h1 class="receiver-heading" id="displayHeading"></h1>
-      <div class="receiver-context" id="displayContext"></div>
-
-      <div class="transition-banner" id="transitionBanner">
-        ✨ Best Memories I Have With You ✨
-      </div>
-
-      <div class="folder-grid" id="displayMemoryGrid"></div>
-
-      <div class="cute-signoff">
-        <div class="cute-signoff-text" id="displaySignoff"></div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const bgHearts = document.getElementById("bgHearts");
-    const loveEmojis = ["💗", "💖", "💕", "🥰", "💘", "🫶", "🌸"];
-    for (let i = 0; i < 14; i++) {
-      const span = document.createElement("span");
-      span.className = "bg-heart";
-      span.textContent = loveEmojis[i % loveEmojis.length];
-      span.style.left = `${4 + (i * 6.8) % 92}%`;
-      span.style.animationDuration = `${9 + (i % 5) * 2.2}s`;
-      span.style.animationDelay = `${(i * 0.85) % 7}s`;
-      span.style.fontSize = `${16 + (i % 3) * 4}px`;
-      span.style.setProperty("--sway", `${i % 2 === 0 ? 1 : -1 * (14 + (i % 4) * 6)}px`);
-      bgHearts.appendChild(span);
-    }
-
-    let cardCount = 0;
-    function addMemoryCard() {
-      cardCount++;
-      const id = cardCount;
-      const html = `
-        <div class="memory-card-editor" id="editorCard${id}">
-          ${id > 1 ? `<button type="button" class="remove-card-btn" onclick="removeCard(${id})">×</button>` : ''}
-          <div class="form-group" style="margin-bottom: 12px;">
-            <label>Photo URL (Optional)</label>
-            <input type="text" class="input-img" placeholder="Paste direct photo link here">
+        <div id="share-output" class="share-box">
+          <label>Copy and send this link to your viewer:</label>
+          <div class="share-row">
+            <input type="text" id="generated-url" readonly />
+            <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Copy Link</button>
           </div>
-          <div class="form-group" style="margin-bottom: 12px;">
-            <label>Short Video URL (Optional)</label>
-            <input type="text" class="input-vid" placeholder="Paste direct video link (.mp4) here">
-          </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label>Memory Description</label>
-            <textarea class="input-desc" placeholder="Describe this memory..."></textarea>
+          <p class="subtext" style="margin-top: 10px; margin-bottom: 0; font-size: 0.83rem;">
+            When the viewer answers your questions on their phone, they will receive a confirmation link to send back to you so you can view their responses in the <strong>Responses</strong> tab.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEWER MODE ==================== -->
+    <div id="view-viewer" class="hidden">
+      <!-- Username Prompt Gate -->
+      <div id="viewer-name-gate" class="card">
+        <span class="section-badge">Welcome</span>
+        <h1>Enter Your Name</h1>
+        <p class="subtext">Please enter your name or username before opening so the creator knows who visited and answered.</p>
+        <div class="field-group">
+          <label for="v-username-input">Your Name</label>
+          <input type="text" id="v-username-input" />
+        </div>
+        <button type="button" class="btn btn-primary" onclick="unlockViewerContent()">Continue ✨</button>
+      </div>
+
+      <!-- Unlocked Viewer Content -->
+      <div id="viewer-main-content" class="hidden">
+        <!-- Heading + Paragraphs Card (Hidden automatically if both are empty) -->
+        <div id="v-story-section" class="card hidden">
+          <span class="section-badge" id="v-greeting-badge">For You</span>
+          <h1 id="v-display-heading" class="hidden"></h1>
+          <div id="v-display-paragraphs"></div>
+        </div>
+
+        <!-- Memories Card (Hidden automatically if no memories filled) -->
+        <div id="v-memories-section" class="card hidden">
+          <span class="section-badge">Memories</span>
+          <h2>Moments & Stories</h2>
+          <div id="v-display-memories" class="memory-grid"></div>
+        </div>
+
+        <!-- Questions Card (Hidden automatically if no questions filled) -->
+        <div id="v-questions-section" class="card hidden">
+          <span class="section-badge">Questions</span>
+          <h2>Share Your Answers</h2>
+          <p class="subtext">Complete the questions below and submit your response.</p>
+          <div id="v-display-questions"></div>
+          <button type="button" class="btn btn-primary" onclick="submitViewerAnswers()">Submit Answers 💌</button>
+        </div>
+
+        <!-- Post-Submission Return Link -->
+        <div id="v-submitted-box" class="card hidden">
+          <span class="section-badge">Completed</span>
+          <h2>Thank You, <span id="v-submitted-name"></span>!</h2>
+          <p class="subtext">Your answers are recorded. Copy and send this confirmation link back to the creator so they can see what you answered:</p>
+          <div class="share-row">
+            <input type="text" id="v-return-url" readonly />
+            <button type="button" class="btn btn-secondary" onclick="copyReturnLink()">Copy Link</button>
           </div>
         </div>
-      `;
-      document.getElementById('memoryCardsContainer').insertAdjacentHTML('beforeend', html);
+      </div>
+    </div>
+
+    <!-- ==================== CREATOR RESPONSES TAB ==================== -->
+    <div id="view-responses" class="hidden">
+      <div class="card">
+        <span class="section-badge">Creator Dashboard</span>
+        <h2>Viewer Responses</h2>
+        <p class="subtext">See every viewer's name and answers here. Paste a viewer's confirmation link below if they answered from another device.</p>
+
+        <div class="field-group" style="background: #f9fafb; padding: 16px; border-radius: 14px; border: 1px solid #e5e7eb;">
+          <label for="import-response-url">Paste Viewer Confirmation Link</label>
+          <div class="share-row">
+            <input type="text" id="import-response-url" />
+            <button type="button" class="btn btn-secondary" onclick="importResponseFromUrl()">Import</button>
+          </div>
+        </div>
+
+        <div id="responses-list" style="margin-top: 20px;"></div>
+        <button type="button" id="clear-resp-btn" class="btn btn-outline hidden" style="margin-top: 12px; border-color: #fca5a5; color: #dc2626;" onclick="clearAllResponses()">Clear All Responses</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Default Creator State
+    let currentConfig = {
+      id: 'page_' + Date.now().toString(36),
+      heading: '',
+      paragraphs: ['', '', '', '', ''],
+      memories: [
+        { photo: '', video: '', desc: '' },
+        { photo: '', video: '', desc: '' },
+        { photo: '', video: '', desc: '' },
+        { photo: '', video: '', desc: '' },
+        { photo: '', video: '', desc: '' }
+      ],
+      questions: [
+        { text: '', type: 'mcq', options: ['', '', ''] }
+      ]
+    };
+
+    let viewerUsername = '';
+
+    // UTF-8 Safe Base64 Encoding & Decoding
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    function removeCard(id) {
-      const el = document.getElementById(`editorCard${id}`);
-      if (el) el.remove();
-    }
-
-    addMemoryCard();
-
-    function generateWishLink() {
-      const data = {
-        h: document.getElementById('inputHeading').value,
-        c: document.getElementById('inputContext').value,
-        s: document.getElementById('inputSignoff').value,
-        m: []
-      };
-
-      document.querySelectorAll('.memory-card-editor').forEach(card => {
-        const img = card.querySelector('.input-img').value.trim();
-        const vid = card.querySelector('.input-vid').value.trim();
-        const desc = card.querySelector('.input-desc').value.trim();
-        if (img || vid || desc) {
-          data.m.push({ img, vid, desc });
+    function decodePayload(str) {
+      try {
+        let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        const bin = atob(base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
         }
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // ==================== CREATOR FORM RENDERING ====================
+    function renderCreatorForm() {
+      document.getElementById('c-heading').value = currentConfig.heading || '';
+
+      // Render Paragraph Slots
+      const pCont = document.getElementById('paragraphs-container');
+      pCont.innerHTML = '';
+      currentConfig.paragraphs.forEach((pText, idx) => {
+        const div = document.createElement('div');
+        div.className = 'field-group';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+            <label style="margin:0;">Paragraph ${idx + 1}</label>
+            ${currentConfig.paragraphs.length > 1 ? `<button type="button" class="remove-btn" onclick="removeParagraphSlot(${idx})">Remove</button>` : ''}
+          </div>
+          <textarea oninput="currentConfig.paragraphs[${idx}] = this.value">${escapeHtml(pText)}</textarea>
+        `;
+        pCont.appendChild(div);
       });
 
-      const jsonString = JSON.stringify(data);
-      const encodedData = encodeURIComponent(btoa(unescape(encodeURIComponent(jsonString))));
-      const newRelativePath = window.location.pathname;
-      const newUrl = window.location.protocol + "//" + window.location.host + newRelativePath + '?wish=' + encodedData;
+      // Render Memory Slots
+      const mCont = document.getElementById('memories-container');
+      mCont.innerHTML = '';
+      currentConfig.memories.forEach((mem, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-box';
+        box.innerHTML = `
+          <div class="item-header">
+            <span class="item-title">Memory Slot #${idx + 1}</span>
+            ${currentConfig.memories.length > 1 ? `<button type="button" class="remove-btn" onclick="removeMemorySlot(${idx})">Remove</button>` : ''}
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label>Photo URL (.jpg, .png)</label>
+              <input type="url" value="${escapeAttr(mem.photo)}" oninput="currentConfig.memories[${idx}].photo = this.value" />
+            </div>
+            <div class="field-group">
+              <label>Short Video URL (.mp4)</label>
+              <input type="url" value="${escapeAttr(mem.video)}" oninput="currentConfig.memories[${idx}].video = this.value" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Context / Caption Below Photo or Video</label>
+            <textarea style="min-height:66px;" oninput="currentConfig.memories[${idx}].desc = this.value">${escapeHtml(mem.desc)}</textarea>
+          </div>
+        `;
+        mCont.appendChild(box);
+      });
 
-      window.history.pushState({path: newUrl}, '', newUrl);
-      renderReceiverView(data);
+      // Render Question Slots
+      const qCont = document.getElementById('questions-container');
+      qCont.innerHTML = '';
+      currentConfig.questions.forEach((q, idx) => {
+        const box = document.createElement('div');
+        box.className = 'item-box';
+
+        let optionsHtml = '';
+        if (q.type === 'mcq') {
+          const opts = q.options && q.options.length ? q.options : ['', ''];
+          optionsHtml = `
+            <div class="field-group" style="margin-top:10px; margin-bottom:0;">
+              <label>MCQ Options (Empty options are automatically hidden)</label>
+              ${opts.map((opt, oIdx) => `
+                <div style="display:flex; gap:8px; margin-bottom:8px;">
+                  <input type="text" value="${escapeAttr(opt)}" oninput="currentConfig.questions[${idx}].options[${oIdx}] = this.value" />
+                  ${opts.length > 2 ? `<button type="button" class="remove-btn" onclick="removeQuestionOption(${idx}, ${oIdx})">✕</button>` : ''}
+                </div>
+              `).join('')}
+              <button type="button" class="btn btn-secondary" style="padding:6px 14px; font-size:0.82rem;" onclick="addQuestionOption(${idx})">+ Add Option</button>
+            </div>
+          `;
+        }
+
+        box.innerHTML = `
+          <div class="item-header">
+            <span class="item-title">Question #${idx + 1}</span>
+            ${currentConfig.questions.length > 1 ? `<button type="button" class="remove-btn" onclick="removeQuestionSlot(${idx})">Remove</button>` : ''}
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label>Question Text</label>
+              <input type="text" value="${escapeAttr(q.text)}" oninput="currentConfig.questions[${idx}].text = this.value" />
+            </div>
+            <div class="field-group">
+              <label>Answer Mode</label>
+              <select onchange="changeQuestionType(${idx}, this.value)">
+                <option value="mcq" ${q.type === 'mcq' ? 'selected' : ''}>Multiple Choice (MCQ)</option>
+                <option value="text" ${q.type === 'text' ? 'selected' : ''}>Manual Text Input</option>
+              </select>
+            </div>
+          </div>
+          ${optionsHtml}
+        `;
+        qCont.appendChild(box);
+      });
     }
 
-    function renderReceiverView(data) {
-      document.getElementById('creatorView').classList.add('hidden');
-      const recv = document.getElementById('receiverView');
-      recv.classList.remove('hidden');
+    function addParagraphSlot() {
+      currentConfig.paragraphs.push('');
+      renderCreatorForm();
+    }
 
-      document.getElementById('displayHeading').textContent = data.h || "Happy Birthday!";
-      document.getElementById('displayContext').innerHTML = (data.c || "").replace(/\n/g, '<br>');
-      document.getElementById('displaySignoff').textContent = data.s || "With love";
+    function removeParagraphSlot(idx) {
+      currentConfig.paragraphs.splice(idx, 1);
+      renderCreatorForm();
+    }
 
-      const grid = document.getElementById('displayMemoryGrid');
-      grid.innerHTML = '';
+    function addMemorySlot() {
+      currentConfig.memories.push({ photo: '', video: '', desc: '' });
+      renderCreatorForm();
+    }
 
-      if (data.m.length === 0) {
-        document.getElementById('transitionBanner').classList.add('hidden');
+    function removeMemorySlot(idx) {
+      currentConfig.memories.splice(idx, 1);
+      renderCreatorForm();
+    }
+
+    function addQuestionSlot() {
+      currentConfig.questions.push({ text: '', type: 'mcq', options: ['', '', ''] });
+      renderCreatorForm();
+    }
+
+    function removeQuestionSlot(idx) {
+      currentConfig.questions.splice(idx, 1);
+      renderCreatorForm();
+    }
+
+    function changeQuestionType(idx, newType) {
+      currentConfig.questions[idx].type = newType;
+      if (newType === 'mcq' && (!currentConfig.questions[idx].options || currentConfig.questions[idx].options.length < 2)) {
+        currentConfig.questions[idx].options = ['', ''];
+      }
+      renderCreatorForm();
+    }
+
+    function addQuestionOption(qIdx) {
+      currentConfig.questions[qIdx].options.push('');
+      renderCreatorForm();
+    }
+
+    function removeQuestionOption(qIdx, oIdx) {
+      currentConfig.questions[qIdx].options.splice(oIdx, 1);
+      renderCreatorForm();
+    }
+
+    // Strip all empty slots so Viewer Mode renders zero blank spaces
+    function getCleanedConfig() {
+      currentConfig.heading = document.getElementById('c-heading').value.trim();
+      return {
+        id: currentConfig.id,
+        heading: currentConfig.heading,
+        paragraphs: currentConfig.paragraphs.map(p => p.trim()).filter(Boolean),
+        memories: currentConfig.memories
+          .map(m => ({
+            photo: (m.photo || '').trim(),
+            video: (m.video || '').trim(),
+            desc: (m.desc || '').trim()
+          }))
+          .filter(m => m.photo || m.video || m.desc),
+        questions: currentConfig.questions
+          .map(q => ({
+            text: (q.text || '').trim(),
+            type: q.type,
+            options: q.type === 'mcq' ? (q.options || []).map(o => o.trim()).filter(Boolean) : []
+          }))
+          .filter(q => q.text && (q.type === 'text' || q.options.length > 0))
+      };
+    }
+
+    function generateShareLink() {
+      const cleaned = getCleanedConfig();
+      if (!cleaned.heading && cleaned.paragraphs.length === 0 && cleaned.memories.length === 0 && cleaned.questions.length === 0) {
+        showToast('Please fill in at least one heading, paragraph, memory, or question.');
+        return;
+      }
+      const encoded = encodePayload(cleaned);
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      const shareUrl = `${baseUrl}#v=${encoded}`;
+      document.getElementById('generated-url').value = shareUrl;
+      document.getElementById('share-output').style.display = 'block';
+      window.history.replaceState(null, '', `#c=${encoded}`);
+      showToast('Shareable Viewer Link created!');
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('generated-url');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      showToast('Viewer link copied!');
+    }
+
+    // ==================== VIEWER MODE RENDERING ====================
+    function prepareViewerMode(configData) {
+      const cfg = configData || getCleanedConfig();
+      document.getElementById('viewer-name-gate').classList.remove('hidden');
+      document.getElementById('viewer-main-content').classList.add('hidden');
+      document.getElementById('v-submitted-box').classList.add('hidden');
+
+      // 1. Heading & Paragraphs (Auto-hide empty elements & entire card if empty)
+      const storySec = document.getElementById('v-story-section');
+      const headingEl = document.getElementById('v-display-heading');
+      const pDiv = document.getElementById('v-display-paragraphs');
+      pDiv.innerHTML = '';
+
+      if (cfg.heading) {
+        headingEl.textContent = cfg.heading;
+        headingEl.classList.remove('hidden');
       } else {
-        document.getElementById('transitionBanner').classList.remove('hidden');
-        data.m.forEach((mem) => {
-          const hasMedia = Boolean(mem.img || mem.vid);
-          const box = document.createElement('div');
-          box.className = 'memory-box';
-          box.innerHTML = `
-            ${hasMedia ? `
-              <div class="memory-media-container">
-                ${mem.img ? `<img src="${mem.img}" class="memory-img" alt="Memory" onerror="this.style.display='none'">` : ''}
-                ${mem.vid ? `<video src="${mem.vid}" class="memory-video" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>` : ''}
-              </div>
-            ` : ''}
-            ${mem.desc ? `
-              <div class="memory-content">
-                <p class="memory-caption">${mem.desc.replace(/\n/g, '<br>')}</p>
-              </div>
-            ` : ''}
-          `;
-          grid.appendChild(box);
-        });
+        headingEl.textContent = '';
+        headingEl.classList.add('hidden');
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (cfg.paragraphs.length > 0) {
+        pDiv.classList.remove('hidden');
+        if (cfg.heading) pDiv.style.marginTop = '16px';
+        else pDiv.style.marginTop = '0';
+
+        cfg.paragraphs.forEach(text => {
+          const p = document.createElement('p');
+          p.className = 'story-paragraph';
+          p.textContent = text;
+          pDiv.appendChild(p);
+        });
+      } else {
+        pDiv.classList.add('hidden');
+      }
+
+      if (cfg.heading || cfg.paragraphs.length > 0) {
+        storySec.classList.remove('hidden');
+      } else {
+        storySec.classList.add('hidden');
+      }
+
+      // 2. Memories (Auto-hide empty media/caption & hide section if 0 memories)
+      const memSec = document.getElementById('v-memories-section');
+      const memGrid = document.getElementById('v-display-memories');
+      memGrid.innerHTML = '';
+
+      if (cfg.memories.length > 0) {
+        memSec.classList.remove('hidden');
+        cfg.memories.forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'memory-card';
+          let html = '';
+          if (m.photo) {
+            html += `<div class="memory-media"><img src="${escapeAttr(m.photo)}" alt="Memory photo" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`;
+          }
+          if (m.video) {
+            html += `<div class="memory-media"><video src="${escapeAttr(m.video)}" controls playsinline onerror="this.parentElement.style.display='none'"></video></div>`;
+          }
+          if (m.desc) {
+            html += `<div class="memory-caption">${escapeHtml(m.desc)}</div>`;
+          }
+          card.innerHTML = html;
+          memGrid.appendChild(card);
+        });
+      } else {
+        memSec.classList.add('hidden');
+      }
+
+      // 3. Questions (Auto-hide section if 0 questions)
+      const qSec = document.getElementById('v-questions-section');
+      const qDiv = document.getElementById('v-display-questions');
+      qDiv.innerHTML = '';
+
+      if (cfg.questions.length > 0) {
+        qSec.classList.remove('hidden');
+        cfg.questions.forEach((q, idx) => {
+          const qCard = document.createElement('div');
+          qCard.className = 'quiz-card';
+          let inputHtml = '';
+          if (q.type === 'mcq') {
+            inputHtml = q.options.map(opt => `
+              <label class="mcq-option">
+                <input type="radio" name="vq_${idx}" value="${escapeAttr(opt)}" />
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `).join('');
+          } else {
+            inputHtml = `<textarea id="vq_text_${idx}" style="min-height:78px;"></textarea>`;
+          }
+          qCard.innerHTML = `
+            <div class="quiz-q">${idx + 1}. ${escapeHtml(q.text)}</div>
+            ${inputHtml}
+          `;
+          qDiv.appendChild(qCard);
+        });
+      } else {
+        qSec.classList.add('hidden');
+      }
+
+      window._activeViewerConfig = cfg;
     }
 
-    window.onload = () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const wishParam = urlParams.get('wish');
-      if (wishParam) {
-        try {
-          const jsonString = decodeURIComponent(escape(atob(wishParam)));
-          const data = JSON.parse(jsonString);
-          renderReceiverView(data);
-        } catch (e) {
-          console.error("Failed to load custom wish", e);
+    function unlockViewerContent() {
+      const nameVal = document.getElementById('v-username-input').value.trim();
+      if (!nameVal) {
+        showToast('Please enter your name first.');
+        return;
+      }
+      viewerUsername = nameVal;
+      document.getElementById('v-greeting-badge').textContent = `Welcome, ${viewerUsername}`;
+      document.getElementById('viewer-name-gate').classList.add('hidden');
+      document.getElementById('viewer-main-content').classList.remove('hidden');
+    }
+
+    function submitViewerAnswers() {
+      const cfg = window._activeViewerConfig;
+      if (!cfg) return;
+
+      const answers = cfg.questions.map((q, idx) => {
+        let ans = '';
+        if (q.type === 'mcq') {
+          const checked = document.querySelector(`input[name="vq_${idx}"]:checked`);
+          ans = checked ? checked.value : '(No option selected)';
+        } else {
+          const txt = document.getElementById(`vq_text_${idx}`);
+          ans = txt && txt.value.trim() ? txt.value.trim() : '(No text entered)';
+        }
+        return { question: q.text, answer: ans };
+      });
+
+      const submission = {
+        pageId: cfg.id,
+        username: viewerUsername || 'Anonymous',
+        submittedAt: new Date().toLocaleString(),
+        answers: answers
+      };
+
+      saveResponseLocally(submission);
+
+      const encodedResp = encodePayload(submission);
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      const returnUrl = `${baseUrl}#r=${encodedResp}`;
+
+      document.getElementById('v-submitted-name').textContent = submission.username;
+      document.getElementById('v-return-url').value = returnUrl;
+      document.getElementById('v-submitted-box').classList.remove('hidden');
+      document.getElementById('v-submitted-box').scrollIntoView({ behavior: 'smooth' });
+      showToast('Answers submitted!');
+    }
+
+    function copyReturnLink() {
+      const input = document.getElementById('v-return-url');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      showToast('Confirmation link copied!');
+    }
+
+    // ==================== RESPONSES STORAGE & DASHBOARD ====================
+    const STORAGE_KEY = 'memory_poll_studio_responses_v2';
+
+    function getStoredResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResponseLocally(respObj) {
+      const list = getStoredResponses();
+      const duplicate = list.some(r => r.username === respObj.username && r.submittedAt === respObj.submittedAt);
+      if (!duplicate) {
+        list.unshift(respObj);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+      updateResponseCount();
+    }
+
+    function updateResponseCount() {
+      document.getElementById('resp-count').textContent = getStoredResponses().length;
+    }
+
+    function renderResponsesDashboard() {
+      const list = getStoredResponses();
+      const container = document.getElementById('responses-list');
+      const clearBtn = document.getElementById('clear-resp-btn');
+      updateResponseCount();
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="subtext" style="text-align:center; padding: 24px 0;">No responses yet. Share your link and ask your viewer to submit their answers!</p>`;
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = '';
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'response-item';
+        const qaHtml = (item.answers || []).map(a => `
+          <div class="resp-qa">
+            <strong>Q: ${escapeHtml(a.question)}</strong>
+            <span>A: ${escapeHtml(a.answer)}</span>
+          </div>
+        `).join('');
+
+        div.innerHTML = `
+          <div class="resp-header">
+            <span class="resp-user">👤 ${escapeHtml(item.username)}</span>
+            <span class="resp-time">${escapeHtml(item.submittedAt)}</span>
+          </div>
+          ${qaHtml}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function importResponseFromUrl() {
+      const raw = document.getElementById('import-response-url').value.trim();
+      if (!raw) return;
+      const hashPart = raw.includes('#r=') ? raw.split('#r=')[1] : raw;
+      const decoded = decodePayload(hashPart);
+      if (decoded && decoded.username && Array.isArray(decoded.answers)) {
+        saveResponseLocally(decoded);
+        renderResponsesDashboard();
+        document.getElementById('import-response-url').value = '';
+        showToast(`Imported answers from ${decoded.username}!`);
+      } else {
+        showToast('Invalid confirmation link.');
+      }
+    }
+
+    function clearAllResponses() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderResponsesDashboard();
+      showToast('All responses cleared.');
+    }
+
+    // ==================== VIEW SWITCHING & INITIALIZATION ====================
+    function switchView(viewName) {
+      document.getElementById('view-creator').classList.add('hidden');
+      document.getElementById('view-viewer').classList.add('hidden');
+      document.getElementById('view-responses').classList.add('hidden');
+
+      document.getElementById('tab-creator').classList.remove('active');
+      document.getElementById('tab-viewer').classList.remove('active');
+      document.getElementById('tab-responses').classList.remove('active');
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      document.getElementById(`tab-${viewName}`).classList.add('active');
+
+      if (viewName === 'viewer') {
+        prepareViewerMode();
+      } else if (viewName === 'responses') {
+        renderResponsesDashboard();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateResponseCount();
+      const hash = window.location.hash;
+
+      if (hash.startsWith('#v=')) {
+        const decoded = decodePayload(hash.slice(3));
+        if (decoded) {
+          currentConfig = {
+            id: decoded.id || 'shared_page',
+            heading: decoded.heading || '',
+            paragraphs: decoded.paragraphs && decoded.paragraphs.length ? decoded.paragraphs : [''],
+            memories: decoded.memories && decoded.memories.length ? decoded.memories : [{ photo: '', video: '', desc: '' }],
+            questions: decoded.questions && decoded.questions.length ? decoded.questions : [{ text: '', type: 'mcq', options: ['', ''] }]
+          };
+          renderCreatorForm();
+          document.getElementById('tab-creator').classList.add('hidden');
+          document.getElementById('tab-responses').classList.add('hidden');
+          document.getElementById('tab-viewer').textContent = 'Viewer Mode';
+          switchView('viewer');
+          prepareViewerMode(decoded);
+          return;
+        }
+      } else if (hash.startsWith('#r=')) {
+        const decodedResp = decodePayload(hash.slice(3));
+        if (decodedResp && decodedResp.username) {
+          saveResponseLocally(decodedResp);
+          renderCreatorForm();
+          switchView('responses');
+          showToast(`New response received from ${decodedResp.username}!`);
+          return;
+        }
+      } else if (hash.startsWith('#c=')) {
+        const decodedDraft = decodePayload(hash.slice(3));
+        if (decodedDraft) {
+          currentConfig = {
+            id: decodedDraft.id || currentConfig.id,
+            heading: decodedDraft.heading || '',
+            paragraphs: decodedDraft.paragraphs && decodedDraft.paragraphs.length ? decodedDraft.paragraphs : ['', '', '', '', ''],
+            memories: decodedDraft.memories && decodedDraft.memories.length ? decodedDraft.memories : [{ photo: '', video: '', desc: '' }],
+            questions: decodedDraft.questions && decodedDraft.questions.length ? decodedDraft.questions : [{ text: '', type: 'mcq', options: ['', '', ''] }]
+          };
         }
       }
-    };
+
+      renderCreatorForm();
+    });
   </script>
 </body>
 </html>
